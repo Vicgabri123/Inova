@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CBMPE Contato</title>
+
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="theme-color" content="#0b5f8a">
+
+  <style>
+    .contact-wrapper { max-width:760px;margin:36px auto;padding:24px;border-radius:12px;background:#fff;box-shadow:0 6px 20px rgba(11,95,138,0.06); }
+    .contact-row { display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap; }
+    .left { flex:1; min-width:260px }
+    .right { width:320px; min-width:220px }
+    .input-icon { display:flex; gap:10px; align-items:center; padding:10px 12px; border-radius:8px; border:1px solid #e6eef3; background:#fbfdff }
+    .input-icon i { font-size:18px }
+    .success-box { padding:12px;border-radius:8px;background:#e7f7ec;color:#1ca66b;margin-top:12px;display:none }
+    @media(max-width:900px){ .contact-row{flex-direction:column} .right{width:100%} }
+    #mapContact {
+    height: 250px; /* Defina uma altura fixa. Ajuste este valor como preferir. */
+    width: 100%;
+   }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand"><img class="logo" src="icons/logo.jpg" alt="CBMPE"><div><div style="font-weight:900">CBMPE</div><div style="font-size:12px;color:rgba(255,255,255,0.9)">Contato</div></div></div>
+    <nav class="nav"></nav>
+    <div class="actions"><a class="btn secondary" href="index.html">Início</a><a class="btn primary" href="admin.html">Login</a></div>
+  </header>
+
+  <main class="container">
+    <section class="contact-wrapper">
+      <h2>Fale conosco</h2>
+      <p class="muted">Envie sua mensagem para a central do CBMPE. Em breve o backend estará integrado por enquanto salvamos localmente.</p>
+
+      <div class="contact-row">
+        <div class="left">
+          <label>
+            <div class="input-icon">
+              <i class="fa-solid fa-user" style="color:#0b5f8a"></i>
+              <input id="ctNome" type="text" placeholder="Nome completo" style="border:0;background:transparent;flex:1" />
+            </div>
+          </label>
+
+          <label style="margin-top:12px">
+            <div class="input-icon">
+              <i class="fa-solid fa-envelope" style="color:#ff6f00"></i>
+              <input id="ctEmail" type="email" placeholder="E-mail para contato" style="border:0;background:transparent;flex:1" />
+            </div>
+          </label>
+
+          <label style="margin-top:12px">
+            <div class="input-icon" style="align-items:flex-start;padding-top:12px">
+              <i class="fa-solid fa-comment" style="color:#1ca66b;margin-top:6px"></i>
+              <textarea id="ctMsg" placeholder="Sua mensagem" style="border:0;background:transparent;flex:1;min-height:120px"></textarea>
+            </div>
+          </label>
+
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <button id="btnSend" class="btn action"><i class="fa-solid fa-paper-plane" style="color:#fff"></i> Enviar mensagem</button>
+            <button id="btnClear" class="btn secondary">Limpar</button>
+          </div>
+
+          <div id="ctSuccess" class="success-box">Mensagem enviada com sucesso! (salva localmente)</div>
+        </div>
+
+        <div class="right">
+          <div style="background:#f8fbff;padding:12px;border-radius:8px;border:1px solid #e6eef3">
+            <h4 style="margin:0 0 8px 0;color:#0b5f8a">Unidade Central</h4>
+            <p class="small-muted" style="margin:0">Endereço: Av. Exemplo, Recife - PE</p>
+            <p class="small-muted" style="margin:6px 0 0 0">Telefone: (81) 3344-5566</p>
+            <p class="small-muted" style="margin:6px 0 0 0">E-mail: contato@cbm.pe.gov.br</p>
+          </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© CBMPE Corpo de Bombeiros Militar de Pernambuco</footer>
+
+</body>
+</html>

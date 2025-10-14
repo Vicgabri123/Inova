@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CBMPE Login de Agente</title>
+
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css" />
+
+  <meta name="theme-color" content="#0b5f8a">
+  <style>
+    body {
+      background: linear-gradient(180deg, #f9fafb 0%, #eef2f5 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .login-card {
+      background: #fff;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .login-card img {
+      width: 120px;
+      height: auto;
+      margin-bottom: 16px;
+    }
+
+    .login-card h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0b5f8a;
+      margin-bottom: 6px;
+    }
+
+    .login-card small {
+      display: block;
+      color: #6d7680;
+      margin-bottom: 20px;
+    }
+
+    .form-vertical label {
+      display: block;
+      text-align: left;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccd0d4;
+      font-size: 15px;
+      outline: none;
+      transition: border 0.2s ease;
+    }
+
+    input:focus {
+      border-color: #0b5f8a;
+    }
+
+    .btn-login {
+      background: #c8102e;
+      color: #fff;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 18px;
+      transition: background 0.3s;
+    }
+
+    .btn-login:hover {
+      background: #a20d24;
+    }
+
+    .btn-demo {
+      background: #e6eef3;
+      color: #0b5f8a;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .link {
+      display: block;
+      margin-top: 14px;
+      font-size: 14px;
+      color: #b00020;
+      text-decoration: none;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+
+    .msg {
+      margin-top: 16px;
+      font-size: 14px;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .msg.error { background: #ffe9e9; color: #b00020; }
+    .msg.success { background: #e8f9ee; color: #1ca66b; }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <img src="icons/logo.jpg" alt="CBMPE Logo">
+    <h1>CBMPE</h1>
+    <small>Corpo de Bombeiros Militar de Pernambuco</small>
+
+    <form id="loginForm" class="form-vertical" onsubmit="login(); return false;">
+      <label for="adminUser">Usuário</label>
+      <input id="adminUser" type="text" placeholder="Digite seu usuário" required />
+
+      <label for="adminPass">Senha</label>
+      <input id="adminPass" type="password" placeholder="Digite sua senha" required />
+
+      <button type="submit" class="btn-login">ENTRAR</button>
+      <button type="button" class="btn-demo" onclick="demoRegister()">Registrar (DEMO)</button>
+
+      <a href="#" class="link" onclick="alert('Recuperação de senha ainda não implementada.')">Esqueci a senha</a>
+      <a href="index.html" class="link">Voltar ao início</a>
+    </form>
+
+    <div id="loginMsg" class="msg"></div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    function login(){
+      const u = document.getElementById('adminUser').value.trim();
+      const p = document.getElementById('adminPass').value.trim();
+      const msg = document.getElementById('loginMsg');
+
+      const stored = JSON.parse(localStorage.getItem('cbmpe_admin_creds') || 'null');
+      if(stored && stored.user === u && stored.pass === p){
+        sessionStorage.setItem('cbmpe_admin','true');
+        msg.textContent = 'Login bem-sucedido. Redirecionando...';
+        msg.className = 'msg success';
+        msg.style.display = 'block';
+        setTimeout(()=>window.location.href='painel.html', 800);
+      } else {
+        msg.textContent = 'Usuário ou senha inválidos.';
+        msg.className = 'msg error';
+        msg.style.display = 'block';
+      }
+    }
+
+    function demoRegister(){
+      localStorage.setItem('cbmpe_admin_creds', JSON.stringify({user:'admin', pass:'1234'}));
+      const msg = document.getElementById('loginMsg');
+      msg.textContent = 'Credencial demo criada: admin / 1234';
+      msg.className = 'msg success';
+      msg.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

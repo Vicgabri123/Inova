@@ -1,0 +1,223 @@
+/* css/style.css
+   CBMPE - Design Institucional Unificado
+*/
+
+/* ------------------ */
+/* Tokens institucionais */
+:root {
+  --brand: #0b5f8a;
+  --brand-contrast: #ffffff;
+  --accent-orange: #ff6f00;
+  --accent-yellow: #f9c80e;
+  --accent-green: #1ca66b;
+  --danger: #b00020;
+  --muted: #6d7680;
+  --card-bg: #ffffff;
+  --bg: #f4f6f8;
+  --radius: 8px;
+  --shadow: 0 2px 6px rgba(0,0,0,0.12);
+  --max-width: 1100px;
+  --gap: 12px;
+  --nav-height: 64px;
+}
+
+/* ------------------ */
+/* Reset e base */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:#111}
+a{color:inherit;text-decoration:none}
+.container{max-width:var(--max-width);margin:18px auto;padding:12px}
+
+/* ------------------ */
+/* Header / Navbar */
+.header {
+  background: var(--brand);
+  color: var(--brand-contrast);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow);
+  border-bottom: 4px solid var(--danger);
+}
+
+.header .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header .brand img.logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.header .brand div {
+  line-height: 1.1;
+}
+
+.header .brand div div:first-child {
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.header .nav {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.header .nav a {
+  color: var(--brand-contrast);
+  text-decoration: none;
+  padding: 8px 12px;
+  font-weight: 700;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.header .nav a:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.header .actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  color: var(--brand-contrast);
+  font-weight: 800;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Mobile adjustments */
+@media (max-width: 900px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .header .nav {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+  .menu-toggle {
+    display: block;
+    align-self: flex-end;
+  }
+}
+
+/* ------------------ */
+/* Cards */
+.card {
+  background: var(--card-bg);
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 1px solid #e1e4e8;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.small-card {padding:12px}
+
+/* ------------------ */
+/* Tipografia */
+h1,h2,h3{color:var(--brand);margin:0 0 8px 0;font-weight:700}
+h2{border-bottom:2px solid var(--danger);padding-bottom:6px;margin-bottom:14px}
+h3{color:var(--accent-orange);font-size:18px}
+.muted{color:var(--muted)}
+.center{text-align:center}
+
+/* ------------------ */
+/* Formulários */
+.form-vertical label{display:block;margin-bottom:12px;font-weight:600}
+input[type="text"],input[type="tel"],select,textarea,input[type="date"],input[type="password"]{
+  width:100%;padding:10px;border-radius:6px;border:1px solid #ccd0d4;margin-top:6px;font-size:14px;background:#fff;
+}
+textarea{min-height:80px;resize:vertical}
+
+/* ------------------ */
+/* Botões */
+.btn{border:none;padding:10px 14px;border-radius:6px;cursor:pointer;font-weight:700;text-transform:uppercase;transition:0.15s}
+.btn:hover{opacity:0.95}
+.btn.primary{background:var(--brand);color:var(--brand-contrast)}
+.btn.action{background:var(--accent-orange);color:#fff}
+.btn.emergency{background:var(--danger);color:#fff}
+.btn.secondary{background:#e6eef3;color:var(--brand);font-weight:700}
+.btn.small{padding:8px 10px;font-size:13px}
+.btn.large{padding:12px 16px;font-size:16px}
+
+/* ------------------ */
+/* Home / Hero section */
+.home-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: linear-gradient(180deg, #fff, #fbfdff);
+  border-left: 6px solid var(--brand);
+}
+.home-hero img {
+  width: 180px;
+  border-radius: 10px;
+}
+.home-hero h1 {
+  font-size: 1.6rem;
+  color: var(--brand);
+}
+.row {display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ------------------ */
+/* Tabelas */
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;text-align:left;border-bottom:1px solid #f0f3f6}
+th{background:#fafafa;font-weight:700;color:#333}
+
+/* ------------------ */
+/* Footer */
+.footer{padding:18px;text-align:center;color:var(--muted);border-top:1px solid #e6e9ec;margin-top:18px}
+
+/* ------------------ */
+/* Mobile small adjustments */
+@media(max-width:900px){
+  .container{padding:10px}
+  .home-hero{flex-direction:column;text-align:center}
+  .header .actions .btn{display:none}
+}
+
+.map {
+  width: 100%;
+  height: 320px;
+  border-radius: 8px;
+  border: 2px solid #e3e8ec;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+@media(min-width:900px){
+  .map { height: 400px; }
+}
+/* colocar no style.css */
+#occMap, .map {
+  width: 100%;
+  height: 420px;
+  min-height: 320px;
+  border-radius: 8px;
+  margin-top: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  background: #f5f7fa;
+}
