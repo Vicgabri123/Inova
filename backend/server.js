@@ -18,12 +18,12 @@ const path = require('path');
 const db = require('./db'); // importa o banco
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // middlewares
 app.use(cors());
 app.use(bodyParser.json());
-app.use('/', express.static(path.join(__dirname, '../public')));
+app.use('/', express.static(path.join(__dirname, '../cbmpe-app'))); // serve arquivos estáticos do app
 
 // rota para receber novas ocorrências
 app.post('/api/ocorrencias', (req, res) => {

@@ -152,4 +152,27 @@ function submitOcc(e){
 
   // opcional: acionar reload do painel se estiver aberto (execução cross-tab via storage + polling)
   // localStorage.setItem('cbmpe_last_update', new Date().toISOString()); // ativa evento storage em outras abas
+
+  fetch('http://localhost:3000/api/ocorrencias', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    tipo: tipo,
+    desc: desc,
+    nome: name,
+    telefone: phone,
+    lat: lat,
+    lng: lng
+  })
+})
+.then(res => res.json())
+.then(data => {
+  alert('Ocorrência registrada com sucesso no sistema!');
+  console.log('✅ Retorno do servidor:', data);
+  document.getElementById('occForm').reset();
+})
+.catch(err => {
+  console.error('❌ Erro ao enviar:', err);
+  alert('Erro ao enviar. Salvando localmente...');
+});
 }

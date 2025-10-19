@@ -26,12 +26,22 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution:
 let markersLayer = L.layerGroup().addTo(adminMap);
 
 /* ---------- Storage helpers ---------- */
-function getStoredOccurrences() { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+async function getStoredOccurrences() {
+  try {
+    const res = await fetch('http://localhost:3000/api/ocorrencias');
+    if (!res.ok) throw new Error('Falha ao buscar dados');
+    return await res.json();
+  } catch (err) {
+    console.error('Erro ao buscar ocorrências:', err);
+    return [];
+  }
+}
+
 function saveStoredOccurrences(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
 
 /* ---------- Renderização da tabela e mapa ---------- */
-function renderAll() {
-  const all = getStoredOccurrences();
+async function renderAll() {
+  const all = await getStoredOccurrences();
   applyFiltersAndRender(all);
 }
 
@@ -97,8 +107,8 @@ function applyFiltersAndRender(list) {
 }
 
 /* ---------- Atualiza status e notifica usuários/admins via BroadcastChannel ---------- */
-function updateStatus(id, status) {
-  const list = getStoredOccurrences();
+async function updateStatus(id, status) {
+  const list = await getStoredOccurrences();
   const idx = list.findIndex(o => o.id === id);
   if (idx === -1) return;
   list[idx].status = status;
